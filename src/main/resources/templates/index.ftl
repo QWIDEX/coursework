@@ -72,10 +72,18 @@
                     </label>
                 </div>
                 <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="frequency" value="Monthly"
+                           <#if paramFrequency?seq_contains("Monthly")>checked</#if>
+                            <#if !paramFrequency?has_content>checked</#if> id="Monthly">
+                    <label class="form-check-label" for="Monthly">
+                        Monthly
+                    </label>
+                </div>
+                <div class="form-check">
                     <input class="form-check-input" type="checkbox" name="frequency" value="Twice_a_Week"
                            <#if !paramFrequency?has_content>checked</#if>
-                            <#if paramFrequency?seq_contains("Twice_a_Week")>checked</#if> id="Twice_a_Week">
-                    <#if !paramFrequency?has_content>checked</#if>
+                            <#if paramFrequency?seq_contains("Twice_a_Week")>checked</#if> id="Twice_a_Week"
+                            <#if !paramFrequency?has_content>checked</#if>>
                     <label class="form-check-label" for="Twice_a_Week">
                         Twice a Week
                     </label>
@@ -197,7 +205,7 @@
 
 
                 entries.forEach(item => {
-                    total += parseFloat(item.price);
+                    total += parseFloat(item.price.replace(",", "."));
 
                     const itemDiv = document.createElement("div");
                     itemDiv.className = "card mb-3";

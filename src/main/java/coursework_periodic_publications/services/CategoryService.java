@@ -19,6 +19,10 @@ public class CategoryService {
         return categoriesRepository.save(category);
     }
 
+    public Categories findByName(String name) {
+        return categoriesRepository.findByName(name);
+    }
+
     public List<Categories> findAll() {
         return categoriesRepository.findAll();
     };

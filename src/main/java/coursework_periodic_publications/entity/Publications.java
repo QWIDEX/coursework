@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
@@ -22,8 +23,8 @@ public class Publications {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Date publicationDate;
     private String name;
-    private String logoImage;
     private String postImage;
     private String shortDesc;
     @Column(columnDefinition = "TEXT")

@@ -62,6 +62,9 @@
     <@s.formInput "customers.address"/><br>
     <@s.showErrors "<br>"/><br>
 
+    <a href="/login"> to login </a><br>
+    <a href="/registration/publisher"> to registration as publisher </a><br>
+
     <input type="submit" value="Register">
 
 </form>

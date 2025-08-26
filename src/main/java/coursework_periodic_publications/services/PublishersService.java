@@ -31,6 +31,14 @@ public class PublishersService {
         return publishers;
     }
 
+    public Publishers save(Publishers publishers) {
+        return publishersRepository.save(publishers);
+    }
+
+    public Publishers update(Publishers publishers) {
+        return publishersRepository.save(publishers);
+    }
+
 //    public List<Publishers> filterPublishers(List<Categories> categories, List<String> frequencies) {
 //        for (Publishers publisher : listAll()) {
 //            categories.contains(publisher.get);

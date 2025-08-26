@@ -20,7 +20,7 @@ import java.util.List;
 
 public class ControllerPublications {
 
-    private CustomerService customerService;
+    private final CustomerService customerService;
 
     public ControllerPublications(CustomerService customerService) {
         this.customerService = customerService;
@@ -48,7 +48,9 @@ public class ControllerPublications {
         List<Publishers> publishers = new ArrayList<>();
 
         for (Subscriptions subscription : subscriptions) {
-            publishers.add(subscription.getPublisher());
+            if (subscription.getDueTo().after(new Date())) {
+                publishers.add(subscription.getPublisher());
+            }
         }
 
         model.addAttribute("publishers", publishers);
@@ -137,7 +139,7 @@ public class ControllerPublications {
         }
 
         if (publication == null) {
-            return "redirect:/publications/"+publisherId;
+            return "redirect:/publications/" + publisherId;
         }
 
         model.addAttribute("publication", publication);

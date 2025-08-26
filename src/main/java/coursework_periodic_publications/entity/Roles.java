@@ -5,7 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.security.core.GrantedAuthority;
 
+import java.io.Serializable;
 import java.util.Set;
 
 @Getter
@@ -15,7 +17,7 @@ import java.util.Set;
 
 @Entity
 @Table(name="roles")
-public class Roles {
+public class Roles implements GrantedAuthority {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,4 +27,13 @@ public class Roles {
     @ManyToMany(mappedBy = "rolesset")
     private Set<Users> usersset;
 
+    @Override
+    public String toString() {
+        return "Roles [id=" + id + ", roleName=" + name + "]";
+    }
+
+    @Override
+    public String getAuthority() {
+        return name;
+    }
 }

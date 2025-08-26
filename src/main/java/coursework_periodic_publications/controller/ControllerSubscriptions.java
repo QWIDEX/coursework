@@ -81,7 +81,7 @@ public class ControllerSubscriptions {
             subscriptionService.saveSubscription(subscription);
         }
 
-        return "redirect:/";
+        return "redirect:/subscriptions";
     }
 
 }

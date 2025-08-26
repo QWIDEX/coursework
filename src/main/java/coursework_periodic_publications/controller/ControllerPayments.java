@@ -66,6 +66,7 @@ public class ControllerPayments {
 
         payment.setAmount(subscription.getPublisher().getSubscription_price());
         payment.setSubscriptions(subscription);
+        payment.setDate(new Date());
         payment.setFinished(false);
 
         Payments resPayment = paymentsService.savePayment(payment);

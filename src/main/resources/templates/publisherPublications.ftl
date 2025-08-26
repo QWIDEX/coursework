@@ -52,7 +52,7 @@
                             <div class="card-body d-flex" style="height: 100%">
                                 <div class="d-flex justify-content-start align-items-center"
                                      style="margin-bottom: 5px; margin-right: 10px;">
-                                    <img src="${publication.logoImage}" alt="logo"
+                                    <img src="${publication.postImage}" alt="logo"
                                          style="aspect-ratio: 1/1; height: 100%;">
                                 </div>
                                 <div>

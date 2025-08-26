@@ -4,6 +4,8 @@ import coursework_periodic_publications.entity.Customers;
 import coursework_periodic_publications.repository.CustomersRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 
 public class CustomerService {
@@ -21,4 +23,13 @@ public class CustomerService {
     public Customers getCustomerById(long id) {
         return customersRepository.findById(id).orElse(null);
     }
+
+    public Customers updateCustomer(Customers customer) {
+        return customersRepository.save(customer);
+    }
+
+    public List<Customers> getAllCustomers() {
+        return customersRepository.findAll();
+    }
+
 }
